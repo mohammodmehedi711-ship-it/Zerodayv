@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="bn" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>BOTX TOOL — Services Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* 1. Default Light Theme */
+:root, [data-theme="light"] {
+  --bg: #f4f7fb; --bg-grad: none; --surface: #ffffff; --surface-hover: #f8faff;
+  --border: #e5eaf1; --text: #162033; --muted: #6f7b8e; --accent: #536dfe;
+  --accent-soft: rgba(83, 109, 254, 0.12); --logo-bg: linear-gradient(135deg, #536dfe, #7b61ff);
+  --hero-bg: linear-gradient(120deg, #111d35, #18294b 65%, #293b68); --hero-border: transparent;
+  --hero-title: #ffffff; --hero-text: #c2cde1; --kicker-bg: rgba(255, 255, 255, 0.12);
+  --kicker-text: #bdcaff; --badge-bg: #f4f6f9; --badge-text: #64748b;
+  --shadow: 0 4px 14px rgba(18, 33, 59, 0.05);
+}
+/* 2. BOTX Dark Red Theme */
+[data-theme="dark-red"] {
+  --bg: #090d16; --bg-grad: radial-gradient(circle at top right, #1f1018, #090d16 50%);
+  --surface: #111827; --surface-hover: #172033; --border: #1f2937; --text: #f3f4f6;
+  --muted: #9ca3af; --accent: #ef4444; --accent-soft: rgba(239, 68, 68, 0.15);
+  --logo-bg: linear-gradient(135deg, #ef4444, #991b1b);
+  --hero-bg: linear-gradient(135deg, #161b2e 0%, #24121d 100%); --hero-border: #331d29;
+  --hero-title: #ffffff; --hero-text: #cbd5e1; --kicker-bg: rgba(239, 68, 68, 0.16);
+  --kicker-text: #fca5a5; --badge-bg: #1f2937; --badge-text: #d1d5db;
+  --shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+/* 3. Cyber Blue Theme */
+[data-theme="cyber-blue"] {
+  --bg: #060b14; --bg-grad: radial-gradient(circle at top left, #0c243c, #060b14 55%);
+  --surface: #0d1626; --surface-hover: #132036; --border: #1b2b45; --text: #e2e8f0;
+  --muted: #8fa3bf; --accent: #0ea5e9; --accent-soft: rgba(14, 165, 233, 0.15);
+  --logo-bg: linear-gradient(135deg, #0ea5e9, #2563eb);
+  --hero-bg: linear-gradient(135deg, #0b192c 0%, #102a45 100%); --hero-border: #1d3b5e;
+  --hero-title: #ffffff; --hero-text: #bae6fd; --kicker-bg: rgba(14, 165, 233, 0.18);
+  --kicker-text: #7dd3fc; --badge-bg: #16243b; --badge-text: #bae6fd;
+  --shadow: 0 10px 25px rgba(2, 8, 23, 0.45);
+}
+/* 4. Emerald Theme */
+[data-theme="emerald"] {
+  --bg: #07110e; --bg-grad: radial-gradient(circle at top right, #0d2b22, #07110e 50%);
+  --surface: #0e1c18; --surface-hover: #142822; --border: #1c362e; --text: #ecfdf5;
+  --muted: #86efac; --accent: #10b981; --accent-soft: rgba(16, 185, 129, 0.15);
+  --logo-bg: linear-gradient(135deg, #10b981, #047857);
+  --hero-bg: linear-gradient(135deg, #0c1f1a 0%, #113329 100%); --hero-border: #1e4d3f;
+  --hero-title: #ffffff; --hero-text: #a7f3d0; --kicker-bg: rgba(16, 185, 129, 0.18);
+  --kicker-text: #6ee7b7; --badge-bg: #152b24; --badge-text: #a7f3d0;
+  --shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background-color:var(--bg);background-image:var(--bg-grad);color:var(--text);font-family:"Hind Siliguri",system-ui,sans-serif;font-size:14px;line-height:1.55;min-height:100vh;transition:.25s}
+.shell{max-width:1100px;margin:auto;padding:20px 18px 36px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:24px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:var(--logo-bg);color:#fff;font-family:"Space Grotesk",sans-serif;font-size:21px;font-weight:700;box-shadow:0 8px 18px var(--accent-soft)}
+.brand-title{font-family:"Space Grotesk",sans-serif;font-size:19px;font-weight:700;line-height:1.15}
+.brand-sub{font-size:10.5px;color:var(--muted);font-weight:600;letter-spacing:.6px;margin-top:2px}
+.nav-controls{display:flex;align-items:center;gap:8px}
+.theme-switcher{display:inline-flex;align-items:center;gap:5px;background:var(--surface);border:1px solid var(--border);padding:5px 8px;border-radius:999px;box-shadow:var(--shadow)}
+.theme-btn{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
+.theme-btn.active{border-color:var(--text);transform:scale(1.12)}
+.t-light{background:linear-gradient(135deg,#fff 50%,#536dfe 50%);border:1px solid #cbd5e1}
+.t-dark{background:linear-gradient(135deg,#111827 50%,#ef4444 50%)}
+.t-blue{background:linear-gradient(135deg,#0d1626 50%,#0ea5e9 50%)}
+.t-green{background:linear-gradient(135deg,#0e1c18 50%,#10b981 50%)}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:600;box-shadow:var(--shadow)}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.2)}
+
+.hero{position:relative;overflow:hidden;background:var(--hero-bg);border:1px solid var(--hero-border);color:var(--hero-title);border-radius:22px;padding:30px 28px;margin-bottom:26px}
+.kicker{display:inline-flex;align-items:center;gap:7px;background:var(--kicker-bg);color:var(--kicker-text);padding:4px 11px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase}
+.hero h1{font-size:clamp(24px,4vw,33px);line-height:1.24;margin:12px 0 8px}
+.hero p{color:var(--hero-text);font-size:13.5px;margin:0;max-width:560px}
+
+.section-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:0 2px 15px}
+.section-head h2{font-size:18px;margin:0}
+.section-head p{margin:2px 0 0;color:var(--muted);font-size:12px}
+.search-wrap{position:relative;min-width:230px;flex:1;max-width:310px}
+.search-wrap input{width:100%;background:var(--surface);border:1px solid var(--border);color:var(--text);padding:9px 14px 9px 35px;border-radius:12px;font-family:inherit;font-size:13px;outline:none}
+.search-wrap svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted)}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.service{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:.18s}
+.service:hover{transform:translateY(-3px);background:var(--surface-hover);border-color:var(--accent)}
+.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
+.service-icon{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;font-size:20px}
+.c-green{background:rgba(16,185,129,.16);color:#10b981}
+.c-blue{background:rgba(59,130,246,.16);color:#3b82f6}
+.c-amber{background:rgba(245,158,11,.16);color:#f59e0b}
+.c-purple{background:rgba(168,85,247,.16);color:#a855f7}
+.c-red{background:rgba(239,68,68,.16);color:#ef4444}
+.tag{font-size:9.5px;font-weight:700;letter-spacing:.7px;color:var(--badge-text);background:var(--badge-bg);border:1px solid var(--border);border-radius:7px;padding:4px 8px}
+.service h3{font-size:16px;margin:0 0 6px}
+.service p{color:var(--muted);font-size:12.5px;margin:0 0 16px;flex:1}
+.open{display:flex;align-items:center;justify-content:space-between;padding-top:11px;border-top:1px solid var(--border);color:var(--accent);font-size:12.5px;font-weight:700}
+
+.notice{display:flex;gap:11px;background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:14px 16px;margin-top:22px;color:var(--muted);font-size:12px}
+.footer{display:flex;justify-content:space-between;flex-wrap:wrap;margin-top:22px;color:var(--muted);font-size:11.5px}
+.maint-box,.loader{display:none;text-align:center;padding:60px 20px;background:var(--surface);border:1px solid var(--border);border-radius:22px}
+.loader{display:block}
+@media(max-width:820px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<main class="shell">
+  <header class="nav">
+    <div class="brand">
+      <div class="logo">B</div>
+      <div>
+        <div class="brand-title" id="siteTitle">BOTX TOOL</div>
+        <div class="brand-sub">SERVICES DASHBOARD</div>
+      </div>
+    </div>
+    <div class="nav-controls">
+      <div class="theme-switcher">
+        <button class="theme-btn t-light active" data-set-theme="light"></button>
+        <button class="theme-btn t-dark" data-set-theme="dark-red"></button>
+        <button class="theme-btn t-blue" data-set-theme="cyber-blue"></button>
+        <button class="theme-btn t-green" data-set-theme="emerald"></button>
+      </div>
+      <div class="pill"><span class="live-dot"></span> Live</div>
+    </div>
+  </header>
+
+  <div class="loader" id="loaderView">লোড হচ্ছে... অনুগ্রহ করে অপেক্ষা করুন</div>
+
+  <section class="maint-box" id="maintView">
+    <div style="font-size:44px">🛠️</div>
+    <h2>সিস্টেম মেইনটেন্যান্স চলছে</h2>
+    <p style="color:var(--muted)">সার্ভার আপডেটের কাজ চলছে। কিছুক্ষণ পর আবার চেষ্টা করুন।</p>
+  </section>
+
+  <div id="mainContent" style="display:none">
+    <section class="hero">
+      <div class="kicker">⚡ All tools in one place</div>
+      <h1 id="heroHeading">আপনার প্রয়োজনীয় সার্ভিস<br>এক জায়গায়</h1>
+      <p id="heroSub">একটি সার্ভিস নির্বাচন করুন এবং সরাসরি সংশ্লিষ্ট পেজে প্রবেশ করুন।</p>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h2>সার্ভিসসমূহ (<span id="countText">0</span> টি)</h2>
+          <p>যে সার্ভিসটি প্রয়োজন সেটি বেছে নিন</p>
+        </div>
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="text" id="searchInput" placeholder="সার্ভিস খুঁজুন...">
+        </div>
+      </div>
+      <div class="grid" id="servicesGrid"></div>
+    </section>
+
+    <aside class="notice">
+      <div><strong>গোপনীয়তা ও দায়িত্বশীল ব্যবহার</strong><br><span id="noticeText"></span></div>
+    </aside>
+  </div>
+
+  <footer class="footer">
+    <span>© 2026 <strong id="footerBrand">BOTX TOOL</strong></span>
+    <span>Simple · Useful · Responsive</span>
+  </footer>
+</main>
+
+<script>
+// ⚠️ নিচের লিংকটি পরিবর্তন করে আপনার Firebase Realtime Database URL দিন
+const FIREBASE_URL = "https://botxtool-default-rtdb.firebaseio.com";
+
+function applyTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  localStorage.setItem("botx_user_theme", t);
+  document.querySelectorAll(".theme-btn").forEach(b => b.classList.toggle("active", b.dataset.setTheme === t));
+}
+document.querySelectorAll(".theme-btn").forEach(b => b.addEventListener("click", () => applyTheme(b.dataset.setTheme)));
+applyTheme(localStorage.getItem("botx_user_theme") || "light");
+
+let globalData = null;
+
+async function fetchLiveData() {
+  try {
+    const res = await fetch(`${FIREBASE_URL}/botx_data.json`);
+    const data = await res.json();
+    document.getElementById("loaderView").style.display = "none";
+    if (!data) {
+      document.getElementById("mainContent").style.display = "block";
+      return;
+    }
+    globalData = data;
+    renderPage(document.getElementById("searchInput").value);
+  } catch (e) {
+    document.getElementById("loaderView").textContent = "ডাটা লোড করতে সমস্যা হচ্ছে! Firebase URL চেক করুন।";
+  }
+}
+
+function renderPage(filter = "") {
+  if (!globalData) return;
+  const title = globalData.siteTitle || "BOTX TOOL";
+  document.getElementById("siteTitle").textContent = title;
+  document.getElementById("footerBrand").textContent = title;
+  document.title = title + " — Services";
+  document.getElementById("heroHeading").innerHTML = (globalData.heroHeading || "").replace(/\n/g, "<br>");
+  document.getElementById("heroSub").textContent = globalData.heroSub || "";
+  document.getElementById("noticeText").textContent = globalData.noticeText || "";
+
+  if (globalData.maintenance) {
+    document.getElementById("maintView").style.display = "block";
+    document.getElementById("mainContent").style.display = "none";
+    return;
+  } else {
+    document.getElementById("maintView").style.display = "none";
+    document.getElementById("mainContent").style.display = "block";
+  }
+
+  const grid = document.getElementById("servicesGrid");
+  grid.innerHTML = "";
+
+  // শুধু active === true থাকা সার্ভিসগুলোই ইউজারদের দেখাবে (বন্ধ বা ডিলিট করা হলে সবার ফোন থেকে গায়েব হয়ে যাবে)
+  const servicesArray = globalData.services ? Object.values(globalData.services) : [];
+  const activeServices = servicesArray.filter(s =>
+    s && s.active === true && (
+      s.title.toLowerCase().includes(filter.toLowerCase()) ||
+      s.tag.toLowerCase().includes(filter.toLowerCase()) ||
+      s.desc.toLowerCase().includes(filter.toLowerCase())
+    )
+  );
+
+  document.getElementById("countText").textContent = activeServices.length;
+
+  activeServices.forEach(s => {
+    const a = document.createElement("a");
+    a.className = "service";
+    a.href = s.url;
+    a.innerHTML = `
+      <div class="card-top">
+        <div class="service-icon ${s.color || 'c-blue'}">${s.icon || "⚡"}</div>
+        <span class="tag">${s.tag}</span>
+      </div>
+      <h3>${s.title}</h3>
+      <p>${s.desc}</p>
+      <div class="open"><span>সার্ভিস খুলুন</span><span>→</span></div>
+    `;
+    grid.appendChild(a);
+  });
+}
+
+document.getElementById("searchInput").addEventListener("input", e => renderPage(e.target.value));
+
+// প্রতি ৫ সেকেন্ড পরপর অটো চেক করবে যাতে অ্যাডমিন কিছু কাটলে বা বন্ধ করলে সাথে সাথে সবার ফোন থেকে চলে যায়
+fetchLiveData();
+setInterval(fetchLiveData, 5000);
+</script>
+</body>
+</html>
